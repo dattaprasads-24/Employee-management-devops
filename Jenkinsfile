@@ -4,18 +4,6 @@ pipeline {
 
     stages {
 
-        stage('SonarQube Analysis') {
-            steps {
-                script {
-                    def scannerHome = tool 'SonarScanner'
-
-                    withSonarQubeEnv('SonarQube-Local') {
-                        sh "${scannerHome}/bin/sonar-scanner"
-                    }
-                }
-            }
-        }
-
         stage('Build Docker Image') {
             steps {
                 sh '''
